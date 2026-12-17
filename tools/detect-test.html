@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>A4 detector test</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 20px; color: #191919; }
+  table { border-collapse: collapse; margin-bottom: 20px; }
+  td, th { border: 1px solid #ddd; padding: 4px 10px; text-align: left; }
+  .ok { color: #008539; font-weight: 600; } .bad { color: #c62828; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  canvas { width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>A4 detector test</h1>
+<p>Each photo has an A4 sheet at a known place. Pass = within 1.5% of the true length and sure (≥ 0.5); nothing found when there is no sheet; unsure (0.25–0.5) with the sheet among the choices when something else looks like an A4.</p>
+<table id="t"><tr><th>photo</th><th>expected px</th><th>found px</th><th>error</th><th>confidence</th><th>time</th><th>result</th></tr></table>
+<div class="grid" id="g"></div>
+<script src="../js/detect.js"></script>
+<script>
+(async () => {
+  const expected = await (await fetch('test-photos/expected.json')).json();
+  const rows = [];
+  for (const [name, exp] of Object.entries(expected)) {
+    const img = new Image();
+    img.src = 'test-photos/' + name;
+    await img.decode();
+    const r = XDetect.findSheet(img);
+    const found = r && r.confidence >= 0.25 ? r : null;
+    let err = null, pass;
+    if (exp.midline == null) pass = !found;
+    else if (exp.ambiguous) {
+      // must not be sure, and the sheet must be one of the choices
+      const choices = r ? [r].concat(r.alternatives || []) : [];
+      const hit = choices.find((c) => Math.abs(c.longPx - exp.midline) / exp.midline <= 0.015);
+      err = hit ? (hit.longPx - exp.midline) / exp.midline : null;
+      pass = !!r && r.confidence < 0.5 && r.confidence >= 0.25 && !!hit;
+    } else if (found) { err = (found.longPx - exp.midline) / exp.midline; pass = Math.abs(err) <= 0.015 && found.confidence >= 0.5; }
+    else pass = false;
+    rows.push({ name, exp: exp.midline, got: r && r.longPx, err, conf: r && r.confidence, ms: r && r.ms, pass });
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${name}</td><td>${exp.midline ? exp.midline.toFixed(1) : '-'}</td><td>${r ? r.longPx.toFixed(1) : '-'}</td>
+      <td>${err == null ? '-' : (err * 100).toFixed(2) + '%'}</td><td>${r ? r.confidence : '-'}</td><td>${r ? r.ms + ' ms' : '-'}</td>
+      <td class="${pass ? 'ok' : 'bad'}">${pass ? 'pass' : 'FAIL'}</td>`;
+    document.getElementById('t').appendChild(tr);
+    const c = document.createElement('canvas');
+    const k = 900 / img.naturalWidth;
+    c.width = 900; c.height = Math.round(img.naturalHeight * k);
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    if (r) {
+      ctx.strokeStyle = r.confidence >= 0.5 ? '#00d26a' : '#ff9800'; ctx.lineWidth = 2;
+      ctx.beginPath(); r.corners.forEach(([x, y], i) => i ? ctx.lineTo(x * k, y * k) : ctx.moveTo(x * k, y * k)); ctx.closePath(); ctx.stroke();
+      (r.alternatives || []).forEach((o) => {
+        ctx.strokeStyle = '#2196f3'; ctx.beginPath(); o.corners.forEach(([x, y], i) => i ? ctx.lineTo(x * k, y * k) : ctx.moveTo(x * k, y * k)); ctx.closePath(); ctx.stroke();
+      });
+      ctx.strokeStyle = '#e91e63'; ctx.beginPath(); ctx.moveTo(r.a[0] * k, r.a[1] * k); ctx.lineTo(r.b[0] * k, r.b[1] * k); ctx.stroke();
+    }
+    document.getElementById('g').appendChild(c);
+  }
+  window.__results = rows;
+})();
+</script>
+</body>
+</html>

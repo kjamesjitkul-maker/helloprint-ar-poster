@@ -1,0 +1,31 @@
+{
+  "1-sample-wall.jpg": {
+    "midline": 207.90000000000006,
+    "note": "warm wall, sheet turned 2.5 deg"
+  },
+  "2-white-wall-angle.jpg": {
+    "midline": 267.2999999999997,
+    "note": "white wall, light falloff, landscape sheet at an angle, window + switch"
+  },
+  "3-low-contrast.jpg": {
+    "midline": 237.5999999999999,
+    "note": "low contrast, no shadow, soft focus, white mat nearby"
+  },
+  "4-no-sheet.jpg": {
+    "midline": null,
+    "note": "no sheet: expect nothing found"
+  },
+  "5-green-wall-small.jpg": {
+    "midline": 118.80000000000015,
+    "note": "green wall, small sheet (4 px/cm), turned 12 deg"
+  },
+  "6-dark-wall-warm.jpg": {
+    "midline": 178.20000000000005,
+    "note": "dark wall, warm light, landscape"
+  },
+  "7-kitchen-cabinets.jpg": {
+    "midline": 178.19999999999993,
+    "ambiguous": true,
+    "note": "white cabinets with the A4 shape: expect a question, sheet among the choices"
+  }
+}

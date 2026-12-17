@@ -1,0 +1,136 @@
+<!-- ===================== concept demo additions (inserted by tools/build.py) ===================== -->
+
+<!-- chat bubble: same look as the live site, switched off here -->
+<div class="x-chat-bubble" aria-hidden="true" style="position:fixed;right:24px;bottom:24px;z-index:90;width:56px;height:56px;border-radius:50%;background:#008539;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.18)">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3.5c4.7 0 8.5 3.4 8.5 7.6s-3.8 7.6-8.5 7.6c-1 0-2-.2-2.9-.5L4.5 20l1.2-3.6A7.3 7.3 0 0 1 3.5 11c0-4.1 3.8-7.5 8.5-7.5Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+</div>
+
+<!-- AR studio -->
+<div class="x-modal" id="x-ar-modal" role="dialog" aria-modal="true" aria-labelledby="x-ar-title" aria-hidden="true">
+  <div class="x-modal__box x-ar">
+    <button class="x-close" type="button" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg></button>
+
+    <div class="x-ar__stage">
+      <div class="x-modes" role="tablist" aria-label="Weergave">
+        <button type="button" role="tab" data-mode="room" class="is-active"><span class="x-l">Voorbeeldkamer</span><span class="x-s">Kamer</span></button>
+        <button type="button" role="tab" data-mode="photo"><span class="x-l">Foto van jouw muur</span><span class="x-s">Jouw muur</span></button>
+        <button type="button" role="tab" data-mode="3d">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2.5l8 4.6v9.8l-8 4.6-8-4.6V7.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4.3 7.3L12 11.8l7.7-4.5M12 11.8v9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          3D &amp; AR</button>
+        <button type="button" role="tab" data-mode="sim">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9.5" y="7" width="5" height="7" rx=".6" fill="currentColor"/></svg>
+          <span class="x-l">AR-simulatie</span><span class="x-s">Simulatie</span></button>
+      </div>
+      <div class="x-scale-note"><i></i><span data-x-scale>Ware grootte</span></div>
+
+      <!-- sample room, drawn in centimetres -->
+      <div class="x-view x-view--room is-active" data-view="room"></div>
+
+      <!-- customer's own wall photo -->
+      <div class="x-view x-view--photo" data-view="photo">
+        <div class="x-photo-empty">
+          <div class="x-photo-empty__card">
+            <svg width="54" height="54" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#008539" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" stroke="#008539" stroke-width="1.6"/><path d="M8 5l1.5-2h5L16 5" stroke="#008539" stroke-width="1.6"/></svg>
+            <h4>Zie de poster op je eigen muur</h4>
+            <p>Zo meten we de schaal, zonder meetlint:</p>
+            <ol>
+              <li>Plak een gewoon <b>A4'tje</b> op de muur, op de plek waar de poster moet komen.</li>
+              <li>Maak een foto, zo recht mogelijk van voren.</li>
+              <li>We vinden het A4'tje <b>vanzelf</b> en hangen de poster op ware grootte op die plek. Klopt het niet? Dan sleep je twee punten zelf.</li>
+            </ol>
+            <div class="x-photo-empty__actions">
+              <label class="x-btn x-btn--primary">Foto kiezen of maken<input type="file" accept="image/*" capture="environment" data-x-photo hidden></label>
+              <button type="button" class="x-btn x-btn--ghost" data-x-sample>Probeer een voorbeeldfoto</button>
+            </div>
+            <p style="margin:12px 0 0;font-size:12px;color:#888">Je foto blijft op je apparaat en wordt nergens heen gestuurd.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D preview + AR on phones -->
+      <div class="x-view x-view--3d" data-view="3d"><div class="x-3d-loading">3D-poster maken…</div></div>
+
+      <!-- AR simulation: a person with a phone walks through a true-scale 3D room -->
+      <div class="x-view x-view--sim" data-view="sim"><div class="x-3d-loading">3D-kamer laden…</div></div>
+
+      <div class="x-hint" data-x-hint>Sleep de poster om hem te verplaatsen · alles is op ware schaal</div>
+    </div>
+
+    <aside class="x-ar__panel">
+      <h3 id="x-ar-title">Bekijk aan je muur</h3>
+      <p class="x-ar__lead">Kies een formaat en zie meteen hoe groot je poster echt wordt, in een kamer, op een foto van je eigen muur of in AR met je telefoon. De simulatie laat zien hoe AR werkt.</p>
+
+      <section class="x-ar__group">
+        <h4>Formaat <span data-x-dims></span></h4>
+        <div class="x-chips" data-x-sizes></div>
+      </section>
+
+      <section class="x-ar__group">
+        <h4>Oriëntatie</h4>
+        <div class="x-seg" data-x-shape>
+          <button type="button" data-shape="portrait"><i style="width:10px;height:14px"></i>Staand</button>
+          <button type="button" data-shape="landscape"><i style="width:14px;height:10px"></i>Liggend</button>
+        </div>
+      </section>
+
+      <section class="x-ar__group">
+        <h4>Ontwerp</h4>
+        <div class="x-designs" data-x-designs></div>
+        <input type="file" accept="image/*" data-x-design-file hidden>
+      </section>
+
+      <section class="x-ar__group" data-x-room-only>
+        <h4>Weergave</h4>
+        <div class="x-toggles">
+          <label class="x-toggle">Vergelijk met andere A-maten <input type="checkbox" data-x-ghosts></label>
+          <label class="x-toggle">Toon persoon van 1,75 m <input type="checkbox" data-x-person></label>
+          <div class="x-walls">Muurkleur <div data-x-walls></div></div>
+        </div>
+      </section>
+
+      <div class="x-summary">
+        <div class="x-summary__row">
+          <div class="x-summary__spec" data-x-spec></div>
+          <div class="x-summary__price"><span data-x-price></span><small>Ex btw</small></div>
+        </div>
+        <button type="button" class="x-btn x-btn--primary x-btn--block" data-x-continue>Ga verder met dit formaat</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- upload + artwork check -->
+<div class="x-modal" id="x-upload-modal" role="dialog" aria-modal="true" aria-labelledby="x-upload-title" aria-hidden="true">
+  <div class="x-modal__box x-upload">
+    <button class="x-close" type="button" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg></button>
+    <h3 id="x-upload-title">Bestellen met eigen ontwerp</h3>
+    <p data-x-upload-sub></p>
+    <label class="x-drop" data-x-drop>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4l4 4" stroke="#008539" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="#008539" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <b>Sleep je ontwerp hierheen of klik om te kiezen</b>
+      <span>JPG of PNG · we controleren direct scherpte en verhouding</span>
+      <input type="file" accept="image/*" data-x-upload-file>
+    </label>
+    <div class="x-result" data-x-result>
+      <div class="x-result__preview"><div><canvas data-x-preview></canvas><small data-x-preview-note></small></div></div>
+      <div>
+        <ul class="x-checks" data-x-checks></ul>
+        <div class="x-result__actions">
+          <button type="button" class="x-btn x-btn--primary x-btn--block" data-x-upload-ar>Bekijk aan je muur (AR)</button>
+          <button type="button" class="x-btn x-btn--ghost x-btn--block" data-x-upload-cart>In winkelwagen</button>
+          <button type="button" class="x-linkbtn" data-x-upload-again>Ander bestand kiezen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- info pop-up for the (i) buttons -->
+<div class="x-modal" id="x-info-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="x-modal__box x-info">
+    <button class="x-close" type="button" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="x-info__body"></div>
+  </div>
+</div>
+
+<div class="x-toast" id="x-toast" role="status" aria-live="polite"></div>
