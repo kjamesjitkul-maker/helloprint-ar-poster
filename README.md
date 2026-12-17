@@ -53,6 +53,10 @@ orientation is right. It offers one-click fixes and an AR preview of their own d
     <td><img src="docs/img/room.png" alt="Sample room drawn in centimetres with the poster above a sideboard"><br><sub><b>Voorbeeldkamer.</b> Every size is drawn in real centimetres. Drag the poster, compare A-sizes, add a person for scale.</sub></td>
     <td><img src="docs/img/sim-aim.png" alt="AR simulation: the phone shows scan points and a frame with the poster's real size"><br><sub><b>Tap to hang.</b> The frame on the phone already has the poster's real size before you tap.</sub></td>
   </tr>
+  <tr>
+    <td><img src="docs/img/3d.png" alt="3D poster at true size with a QR code that opens AR on a phone"><br><sub><b>3D & AR.</b> The QR code opens the same poster on a phone, ready to hang on the wall. This one works: scan it.</sub></td>
+    <td><img src="docs/img/page.png" alt="The HelloPrint poster page with the new Bekijk aan je muur button on the product photo"><br><sub><b>Where it starts.</b> One new button on the product photo. Everything else on the page stays as HelloPrint built it.</sub></td>
+  </tr>
 </table>
 
 <p align="center">

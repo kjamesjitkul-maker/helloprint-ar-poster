@@ -194,7 +194,7 @@ AR_ICON = ('<svg class="x-ar-icon" viewBox="0 0 24 24" width="20" height="20" ar
 banner = BeautifulSoup(
     '<div class="x-demo-banner" role="note"><b>Concept demo</b>'
     '<span class="x-demo-banner__short"> · not the real HelloPrint site <u>more</u></span>'
-    '<span class="x-demo-banner__long"> · made by James Jitkul for the HelloPrint AI Residency application. '
+    '<span class="x-demo-banner__long"> · made by James Jitkul for his HelloPrint AI Engineer (Young Talent Program) application. '
     'Not the real HelloPrint site: only the poster options and the new <b>“Bekijk aan je muur” (AR)</b> feature work.</span></div>',
     "html.parser")
 soup.select_one(".fullpage").append(banner)

@@ -784,3 +784,4 @@ body.x-modal-open { overflow: hidden; }
 /* four studio tabs: drop icons, then use short labels when the stage is narrow */
 @container xstage (max-width: 940px) { .x-modes button svg { display: none; } }
 @container xstage (max-width: 700px) { .x-modes .x-l { display: none; } .x-modes .x-s { display: inline; } }
+@container xstage (max-width: 620px) { .x-scale-note { display: none; } }
