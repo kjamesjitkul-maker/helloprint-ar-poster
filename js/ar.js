@@ -606,6 +606,7 @@ window.XAR = (function () {
   let simMod = null;
   let sim = null;
   let simStart = 0;
+  let simLook = '';
   async function updateSim() {
     const view = $('[data-view="sim"]', modal);
     const fail = (t) => { const l = $('.x-3d-loading', view); if (l) l.textContent = t; };
@@ -620,7 +621,7 @@ window.XAR = (function () {
     }
     if (!sim) {
       try {
-        sim = m.create(view, { coarse, t: simStart });
+        sim = m.create(view, { coarse, t: simStart, look: simLook });
       } catch (e) {
         fail('Deze browser kan geen 3D tonen (WebGL staat uit).');
         return;
@@ -955,6 +956,7 @@ window.XAR = (function () {
     if (/^(portrait|landscape)$/.test(hp.get('o') || '')) S.set('shape', hp.get('o'));
     if (D.list.some((d) => d.id === hp.get('d'))) st.design = hp.get('d');
     simStart = +hp.get('t') || 0;
+    simLook = hp.get('look') || '';
     open({ mode: arMode });
     if (arMode === 'photo' && hp.get('sample')) loadSample();
   }
