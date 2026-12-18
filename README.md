@@ -1,46 +1,71 @@
 # Bekijk aan je muur: see a HelloPrint poster on your own wall before you order
 
-**Live demo:** https://kjamesjitkul-maker.github.io/helloprint-ar-poster/
+**Live demo: https://kjamesjitkul-maker.github.io/helloprint-ar-poster/**
 
-A concept demo by James Jitkul for the HelloPrint *AI Engineer | Young Talent Program*.
-It is a working copy of HelloPrint's poster page with one new feature: **Bekijk aan je muur**.
-It is not the real HelloPrint site and nothing can be ordered.
+This is a concept demo, not the real HelloPrint site. I built it in December 2026 for my application to HelloPrint's
+*AI Engineer | Young Talent Program*. It is a working copy of HelloPrint's poster page with one new feature,
+**Bekijk aan je muur**: the customer sees the poster at its real size on their own wall before they order.
+Nothing can be ordered.
 
 <p align="center">
   <img src="docs/img/ar-simulation.webp" width="610" alt="AR simulation: a person scans the wall with a phone, taps to hang the poster and walks around it. The phone screen shows the poster at true size.">
   <br><sub>The AR simulation tab: what AR on a phone does, seen from the outside.</sub>
 </p>
 
-## Try it on your phone in 30 seconds
+## Try it in one minute
 
-1. Open the live demo on a computer and click **Bekijk aan je muur** next to the product photo.
-2. Pick a size, then open the **3D & AR** tab.
-3. Scan the QR code with your phone camera and tap **Hang hem aan je muur**.
-4. Point the phone at a wall. The poster hangs there at its real size, and you can walk up to it.
+**On your phone:** open the live demo, tap **Bekijk aan je muur** on the product photo, pick a size, open
+**3D & AR** and tap **Hang hem aan je muur**. Point the phone at a wall. The poster hangs there at its real size, and
+you can walk up to it.
 
-It works on an iPhone (Safari, AR Quick Look) and on Android phones with ARCore (Chrome, WebXR).
-The phone opens with the same size and design you chose on the computer.
+**On a computer:** open the live demo, click **Bekijk aan je muur**, pick a size and open **3D & AR**. Scan the QR
+code with your phone. The phone opens with the same size and design you chose.
 
-## The one thing I would rebuild: choosing the size
+AR works on an iPhone (Safari) and on Android phones with ARCore (Chrome). No phone to hand? Go straight to a view:
+[sample room](https://kjamesjitkul-maker.github.io/helloprint-ar-poster/#ar=room),
+[photo of a wall](https://kjamesjitkul-maker.github.io/helloprint-ar-poster/#ar=photo&sample=1),
+[3D & AR](https://kjamesjitkul-maker.github.io/helloprint-ar-poster/#ar=3d) or
+[AR simulation](https://kjamesjitkul-maker.github.io/helloprint-ar-poster/#ar=sim).
+
+## What I built
+
+- **Four ways to see the size**, each for a different situation: a sample room drawn in real centimetres, a photo
+  of your own wall, AR on the phone, and a 3D simulation that explains AR before you try it.
+- **An A4 finder that runs in the browser.** The customer tapes an A4 sheet to the wall and takes a photo. The page
+  finds the sheet by itself, works out the scale and hangs the poster on that spot. The photo never leaves the device.
+- **A file check** behind *Bestellen met eigen ontwerp*. Before the order, it tells the customer whether their design
+  is sharp enough for the chosen size, how much gets cut off and whether the orientation is right, with one-click
+  fixes.
+- **A 3D poster built in the browser** from the chosen design at the exact size, so there is no 3D file to maintain
+  for each product.
+
+## What it shows about me
+
+I study Logistics Engineering, so I look at a web shop the way I look at a supply chain: where does an order go
+wrong, and what does it cost when it does? A poster in the wrong size turns into a reprint, a support ticket or a
+customer who does not come back. I picked that one failure point, built a fix for it, and wrote down how I would
+measure whether the fix is worth keeping.
+
+It also shows how I work with AI. I built this with Claude Code as my coding partner. I chose what to build and
+checked every step; most of the code was written by Claude. For an AI engineering role, that seemed the honest way
+to show how I work. I am also clear about what is AI and what is not: see
+[where the AI is](#where-the-ai-is-and-where-it-is-not-yet) below.
+
+## Why the size
 
 Choosing a size is where a poster order most often goes wrong. On the product page, A2 and A1 are numbers in
 centimetres. Most people cannot picture 59.4 × 84.1 cm on their own wall, so they guess. A wrong guess means a
-poster that looks lost on the wall or does not fit at all, and that turns into a reprint, a support question or a
-customer who does not come back.
+poster that looks lost on the wall or does not fit at all.
 
 The fix is not more text about sizes. The fix is letting the customer *see* the size, on their own wall, before
-they pay. That is what this demo does, in four ways that each work on a different device:
+they pay. Each of the four views works on a different device:
 
 | | What the customer does | Works on |
 |---|---|---|
 | **Voorbeeldkamer** | Sees the poster in a living room drawn at true scale, next to a 1.75 m person and the other A-sizes. | Everything |
-| **Foto van jouw muur** | Tapes an A4 sheet on the wall and takes a photo. The page finds the sheet by itself, measures the scale and hangs the poster on that spot. | Everything |
+| **Foto van jouw muur** | Tapes an A4 sheet to the wall and takes a photo. The page finds the sheet, measures the scale and hangs the poster on that spot. | Everything |
 | **3D & AR** | Scans a QR code and hangs the poster on the real wall with the phone camera, at 1:1. | iPhone, Android |
 | **AR-simulatie** | Watches a 3D person scan a wall, tap and walk around the poster, to understand AR before trying it. | Everything |
-
-There is a fifth piece behind **Bestellen met eigen ontwerp**: a file check that tells the customer, before they
-order, whether their own design is sharp enough for the chosen size, how much gets cut off and whether the
-orientation is right. It offers one-click fixes and an AR preview of their own design.
 
 ## Screenshots
 
@@ -68,7 +93,7 @@ orientation is right. It offers one-click fixes and an AR preview of their own d
 ## Where the AI is, and where it is not yet
 
 **The A4 finder** (`js/detect.js`) is the part I would call AI. It is computer vision that runs in the browser in
-about 0.1 to 0.3 seconds, with no server and no upload. The photo never leaves the device.
+about 0.1 to 0.3 seconds, with no server and no upload.
 
 1. Shrink the photo and make a copy with uneven lighting evened out.
 2. Cut both copies at many brightness levels and look at every bright region that does not touch the edge.
@@ -85,8 +110,9 @@ What it does with the result matters as much as the detection:
 - **Nothing found:** it says so, and the customer drags two points by hand.
 
 To be precise about what this is: the detector is written by hand, not a trained model. I tested it on seven
-drawn wall photos where the true size is known (`tools/detect-test.html`): all seven pass, within 0.4% of the
-real size. Drawn photos are not real photos. Real customer photos are the next test.
+drawn wall photos where the true size is known
+([test page](https://kjamesjitkul-maker.github.io/helloprint-ar-poster/tools/detect-test.html)): all seven pass,
+within 0.4% of the real size. Drawn photos are not real photos. Real customer photos are the next test.
 
 **The AR itself** uses Google's model-viewer. The 3D poster is built in the browser from the chosen design, at
 the exact size in metres, so there is no 3D file per product to maintain.
@@ -108,13 +134,13 @@ the exact size in metres, so there is no 3D file per product to maintain.
 
 - The A2 / 135 g gloss prices are HelloPrint's own, copied on 17 December 2026. Other sizes and materials use an
   estimate, and the material lists for Mat, Voor buiten, Eco and the others are made up for the demo.
+- Delivery dates are worked out from today with a simple rule (1, 3 or 5 working days), not HelloPrint's real
+  planning.
 - Only the poster options work. The header, menu, footer and chat look the same but do nothing. Nothing is
   ordered: *In winkelwagen* only shows a message.
 - The page layout, texts, product photos and logo belong to HelloPrint. I copied the public poster page only to
   show the feature in its real context. The repository is public because free GitHub Pages requires it; the page
   asks search engines not to index it.
-- I built this with Claude Code as my coding partner. I chose what to build and checked every step; most of the
-  code was written by Claude. For an AI engineering role, that seemed the honest way to show how I work.
 
 ## Run it locally
 
@@ -133,7 +159,7 @@ The A4 finder test page is at `tools/detect-test.html`.
 - `tools/build.py` turns a snapshot of the live page (`tools/source/payload.json`) into `index.html`,
   `css/helloprint.css` and `img/`. It stamps every CSS and JS file with a version, so browsers never keep an old
   copy. Run `python3 -I tools/build.py` after any change.
-- `js/page.js`: the poster options and prices. `js/ar.js`: the AR studio and the file check.
+- `js/page.js`: the poster options, prices and delivery dates. `js/ar.js`: the AR studio and the file check.
 - `js/detect.js`: the automatic A4 finder. `tools/make_test_photos.py` draws its test photos.
 - `js/glb.js`: builds the 3D poster in the browser. `js/arsim.js`: the AR simulation (three.js, loaded only when
   the tab opens). `js/designs.js`: the sample designs.
