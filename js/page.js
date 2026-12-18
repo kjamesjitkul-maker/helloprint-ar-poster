@@ -483,12 +483,46 @@ window.XShop = (function () {
     toast(`Toegevoegd: ${d.qty} × ${d.size} poster (${money(total())}). Demo, er wordt niets besteld.`);
   }
 
+  // ---------------------------------------------------------------- delivery dates
+  // The copied page has the dates of 17 Dec 2026. Count them from today, so they are never in the past:
+  // upload before 11:30 on a working day, delivered 1, 3 or 5 working days later. The "Mogelijk" line is the
+  // next delivery day after that (Saturday counts; Sunday, Christmas Day and New Year's Day do not).
+  function deliveryDates() {
+    const DAYS = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+    const MONTHS = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+    const holiday = (d) => (d.getMonth() === 11 && (d.getDate() === 25 || d.getDate() === 26)) || (d.getMonth() === 0 && d.getDate() === 1);
+    const workday = (d) => d.getDay() !== 0 && d.getDay() !== 6 && !holiday(d);
+    const postday = (d) => d.getDay() !== 0 && !(d.getMonth() === 11 && d.getDate() === 25) && !(d.getMonth() === 0 && d.getDate() === 1);
+    const next = (d, ok) => { const n = new Date(d); do n.setDate(n.getDate() + 1); while (!ok(n)); return n; };
+    const day = (d) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+    const now = new Date();
+    let start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 11, 30);
+    if (!workday(start) || now > start) start = next(start, workday);
+    const note = $('[data-testid="pdp-step-turnaround"] .sku-note__value');
+    if (note) note.textContent = `${DAYS[start.getDay()]}, ${start.getDate()} ${MONTHS[start.getMonth()]} ${start.getFullYear()} 11:30`;
+
+    const WORKDAYS = { days1: 1, days3: 3, days5: 5 };
+    Object.keys(WORKDAYS).forEach((k) => {
+      const opt = $(`[data-testid="pdp-option-turnaround-${k}"]`);
+      if (!opt) return;
+      let d = start;
+      for (let i = 0; i < WORKDAYS[k]; i += 1) d = next(d, workday);
+      const date = $('.option-item__dates-date', opt);
+      const maybe = $('.option-item__dates-text', opt);
+      if (date) date.textContent = cap(day(d));
+      if (maybe) maybe.textContent = `Mogelijk ${cap(day(next(d, postday)))}`;
+    });
+  }
+
   // ---------------------------------------------------------------- boot
   killChrome();
   gallery();
   accordions();
   modalBasics();
   infoModals();
+  try { deliveryDates(); } catch (e) { /* keep the copied dates */ }
   configurator();
   const banner = $('.x-demo-banner');
   if (banner) banner.addEventListener('click', () => banner.classList.toggle('is-open'));

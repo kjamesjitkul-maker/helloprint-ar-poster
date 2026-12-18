@@ -532,7 +532,8 @@ body.x-modal-open { overflow: hidden; }
 
 .x-toggles { display: flex; flex-direction: column; gap: 9px; }
 .x-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; cursor: pointer; }
-.x-toggle input { appearance: none; -webkit-appearance: none; width: 36px; height: 20px; border-radius: 999px; background: #cfcfcf; position: relative; cursor: pointer; transition: background .2s; flex: none; margin: 0; }
+/* input[type] so it beats HelloPrint's own rule that hides every checkbox */
+.x-toggle input[type="checkbox"] { display: block; appearance: none; -webkit-appearance: none; width: 36px; height: 20px; border-radius: 999px; background: #cfcfcf; position: relative; cursor: pointer; transition: background .2s; flex: none; margin: 0; }
 .x-toggle input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s var(--x-ease); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
 .x-toggle input:checked { background: var(--x-green); }
 .x-toggle input:checked::after { transform: translateX(16px); }
@@ -672,6 +673,19 @@ body.x-modal-open { overflow: hidden; }
   .x-3d-cta h5 { font-size: 13.5px; margin-bottom: 2px; }
   .x-3d-cta p { font-size: 12px; line-height: 1.4; }
   .x-3d-cta small { font-size: 11px; margin-top: 4px; }
+}
+
+/* phones and tablets: the photo intro sits in a half-height stage, so it must fit or scroll */
+@media (max-width: 900px) {
+  .x-photo-empty { display: flex; overflow-y: auto; touch-action: pan-y; padding: 60px 20px 20px; }
+  .x-photo-empty__card { margin: auto; }
+}
+@media (max-width: 600px) {
+  .x-photo-empty { padding: 54px 14px 14px; }
+  .x-photo-empty__card > svg { display: none; }
+  .x-photo-empty h4 { font-size: 17px; margin: 0 0 4px; }
+  .x-photo-empty p { font-size: 13px; margin: 0 0 8px; }
+  .x-photo-empty ol { font-size: 12.5px; line-height: 1.45; margin-bottom: 12px; }
 }
 
 /* ---------- AR simulation (js/arsim.js) ---------- */

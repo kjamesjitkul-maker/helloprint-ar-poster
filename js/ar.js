@@ -524,8 +524,14 @@ window.XAR = (function () {
   let mvReady = null;
   let mv = null;
   let glb = { key: '', url: '' };
+  // model-viewer brings its own copy of three.js and the AR simulation loads a second one, on purpose.
+  // Clear three.js's marker before each loads, so it does not print a "multiple instances" warning.
+  function forgetThree() {
+    try { delete window.__THREE__; } catch (e) { /* ignore */ }
+  }
   function loadModelViewer() {
     if (!mvReady) {
+      forgetThree();
       mvReady = new Promise((resolve, reject) => {
         const s = document.createElement('script');
         s.src = 'vendor/model-viewer-umd.min.js';
@@ -610,7 +616,10 @@ window.XAR = (function () {
   async function updateSim() {
     const view = $('[data-view="sim"]', modal);
     const fail = (t) => { const l = $('.x-3d-loading', view); if (l) l.textContent = t; };
-    if (!simMod) simMod = import(new URL(window.X_ARSIM || 'js/arsim.js', document.baseURI).href);
+    if (!simMod) {
+      forgetThree();
+      simMod = import(new URL(window.X_ARSIM || 'js/arsim.js', document.baseURI).href);
+    }
     let m;
     try {
       m = await simMod;
